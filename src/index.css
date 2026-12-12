@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; margin: 0; overflow: hidden; background: #0a0920; }
+body { user-select: none; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+button { cursor: pointer; font: inherit; color: inherit; background: none; border: 0; padding: 0; }
+img { -webkit-user-drag: none; }
+
+.mog-root {
+  --accent: 139 92 246; --accent-2: 167 139 250;
+  --panel-a: 44 32 120; --panel-b: 22 17 66;
+  --panel-op: .58; --blur: 14px; --icon: 3.4rem;
+  position: fixed; inset: 0; overflow: hidden; color: #fff;
+}
+
+/* ----- Panel ----- */
+.mog-panel {
+  position: absolute; z-index: 10; display: flex; flex-direction: column; border-radius: 1.4rem;
+  background: linear-gradient(150deg, rgb(var(--panel-a) / var(--panel-op)), rgb(var(--panel-b) / calc(var(--panel-op) + .12)));
+  border: 1px solid rgb(var(--accent) / .34);
+  box-shadow: 0 14px 44px rgba(4, 2, 28, .5), inset 0 1px 0 rgba(255, 255, 255, .1), inset 0 0 36px rgb(var(--accent) / .07);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(140%); backdrop-filter: blur(var(--blur)) saturate(140%);
+}
+.mog-panel::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(120% 60% at 50% -10%, rgba(255, 255, 255, .07), transparent 60%);
+}
+.mog-panel-glow {
+  border-color: rgb(var(--accent-2) / .8);
+  background: linear-gradient(150deg, rgb(var(--accent) / .42), rgb(var(--panel-b) / .78));
+  box-shadow: 0 0 34px rgb(var(--accent) / .5), inset 0 0 28px rgb(var(--accent) / .3), 0 14px 44px rgba(4, 2, 28, .5);
+}
+.mog-panel-selected { outline: 2px dashed rgb(var(--accent-2)); outline-offset: 3px; }
+.mog-panel-drag { z-index: 30; opacity: .94; cursor: grabbing; box-shadow: 0 24px 70px rgba(0, 0, 0, .6), 0 0 0 1px rgb(var(--accent-2) / .6); }
+.mog-panel-head { display: flex; flex: none; align-items: center; justify-content: space-between; height: 3.9rem; padding: 0 1.55rem 0 1.5rem; cursor: grab; }
+.mog-panel-head-c { height: 2.95rem; padding-top: .1rem; }
+.mog-panel-body { position: relative; flex: 1; min-height: 0; }
+.mog-head-icon { display: flex; color: rgba(255, 255, 255, .92); filter: drop-shadow(0 0 8px rgb(var(--accent-2) / .5)); }
+.mog-link { display: flex; align-items: center; gap: .5rem; font-size: .86rem; color: rgba(255, 255, 255, .88); transition: color .15s, transform .15s; }
+.mog-link:hover { color: #fff; }
+.mog-link:hover svg { transform: translateX(2px); }
+.mog-link svg { transition: transform .15s; }
+
+/* ----- Karolar ----- */
+.mog-tile { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: .5rem; padding: .25rem .2rem; border-radius: .9rem; transition: transform .15s, background .15s; }
+.mog-tile:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .06); }
+.mog-tile:active { transform: scale(.97); }
+.mog-tile-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .8rem; line-height: 1; color: rgba(255, 255, 255, .92); }
+.mog-chip { border-radius: .75rem; border: 1px solid rgba(255, 255, 255, .13); background: linear-gradient(180deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .045)); transition: background .15s, border-color .15s, transform .15s; }
+.mog-chip:hover { background: rgba(255, 255, 255, .15); border-color: rgb(var(--accent-2) / .6); transform: translateY(-1px); }
+.mog-skeleton { background: linear-gradient(135deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .04)); }
+
+/* ----- Girdi / menü / sayfa ----- */
+.mog-input { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16); color: #fff; outline: none; }
+.mog-input:focus { border-color: rgb(var(--accent-2)); box-shadow: 0 0 0 3px rgb(var(--accent) / .25); }
+.mog-sheet {
+  border-radius: 1.5rem; border: 1px solid rgb(var(--accent) / .42); color: #fff;
+  background: linear-gradient(160deg, rgb(var(--panel-a) / .96), rgb(var(--panel-b) / .98));
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .6), 0 0 50px rgb(var(--accent) / .18), inset 0 1px 0 rgba(255, 255, 255, .1);
+}
+.mog-menu {
+  min-width: 12rem; padding: .35rem; border-radius: .85rem; color: #fff;
+  background: rgb(var(--panel-b) / .97); border: 1px solid rgb(var(--accent) / .4);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, .55); backdrop-filter: blur(16px);
+}
+.mog-scroll { scrollbar-width: thin; scrollbar-color: rgb(var(--accent) / .5) transparent; }
+.mog-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.mog-scroll::-webkit-scrollbar-thumb { background: rgb(var(--accent) / .45); border-radius: 8px; }
+
+/* Duraklatılmışken (oyun / görünmez) gereksiz animasyon yok */
+.mog-paused *, .mog-paused *::before { animation: none !important; transition: none !important; }

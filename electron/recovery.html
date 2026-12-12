@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
+<title>MOG Desktop – Kurtarma</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;color:#e8e6ff;background:radial-gradient(900px 500px at 20% 0%,#2a1766,#0a0920 60%);min-height:100vh;padding:28px}
+  h1{margin:0 0 6px;font-size:22px} p{color:#a9a5d6;line-height:1.5;margin:6px 0}
+  .reason{background:rgba(255,80,110,.1);border:1px solid rgba(255,80,110,.35);border-radius:12px;padding:12px 14px;margin:16px 0;font-size:13px;color:#ffc2cf;word-break:break-word}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  button{font:inherit;color:#fff;text-align:left;cursor:pointer;background:rgba(139,92,246,.16);border:1px solid rgba(139,92,246,.45);border-radius:12px;padding:14px;transition:.15s}
+  button:hover{background:rgba(139,92,246,.35)} button b{display:block;font-size:14px;margin-bottom:3px} button span{font-size:12px;color:#b9b4ea}
+  button.primary{background:linear-gradient(135deg,#7c3aed,#4f46e5);border-color:transparent;grid-column:span 2}
+  .ok{color:#8affc1;font-size:13px;min-height:18px;margin-top:12px}
+  code{font-size:11px;color:#8d89c9}
+</style>
+</head>
+<body>
+  <h1>MOG Desktop kurtarma modu</h1>
+  <p>Masaüstü katmanları güvenle kapatıldı ve Windows masaüstü simgeleriniz geri getirildi.</p>
+  <div class="reason" id="reason"></div>
+  <div class="grid">
+    <button class="primary" data-a="retry"><b>Yeniden dene</b><span>MOG Desktop'ı normal modda yeniden başlat</span></button>
+    <button data-a="safeMode"><b>Güvenli modda başlat</b><span>GPU kapalı, tek monitör, simgeler gizlenmez</span></button>
+    <button data-a="resetLayout"><b>Düzeni sıfırla</b><span>Panel konumlarını varsayılana döndür</span></button>
+    <button data-a="restoreIcons"><b>Windows simgelerini geri getir</b><span>Klasik masaüstü simgelerini göster</span></button>
+    <button data-a="openLogs"><b>Günlük dosyalarını aç</b><span id="logp"></span></button>
+    <button data-a="normalMode"><b>Güvenli modu kapat</b><span>Normal moda dön ve yeniden başlat</span></button>
+    <button data-a="quit"><b>Çık</b><span>MOG Desktop'ı kapat (klasik masaüstü kalır)</span></button>
+  </div>
+  <div class="ok" id="ok"></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById('reason').textContent = q.get('reason') || 'Bilinmeyen hata';
+  document.getElementById('logp').textContent = q.get('log') || '';
+  document.querySelectorAll('button').forEach((b) => b.addEventListener('click', async () => {
+    const a = b.dataset.a;
+    if (window.mog) await window.mog.action(a);
+    document.getElementById('ok').textContent = a === 'resetLayout' ? 'Düzen sıfırlandı.' : a === 'restoreIcons' ? 'Simgeler geri getirildi.' : a === 'openLogs' ? '' : 'Tamam.';
+  }));
+</script>
+</body>
+</html>
